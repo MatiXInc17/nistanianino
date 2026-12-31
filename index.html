@@ -1,0 +1,17 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Nistanianino Dictionary</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:wght@400;600&display=swap">
+<style>:root{--v:#123f30;--a:#d0822f;--s:0 4px 18px #123f3018}*{box-sizing:border-box}
+body{margin:0;font:17px/1.55 'Source Sans 3',system-ui,sans-serif;background:#f5f2ea;color:#1f2a26;overflow-wrap:anywhere}
+header{background:linear-gradient(160deg,var(--v),#236349);color:#f8f4ea;padding:28px 16px 32px;text-align:center;border-radius:0 0 28px 28px;border-bottom:3px solid var(--a)}
+h1,h3,.n{font-family:'Source Serif 4',Georgia,serif;font-weight:600}h1{margin:0;font-size:clamp(1.5rem,6vw,2.1rem)}header p{margin:6px 0 0;color:#f0b978;letter-spacing:.2em}
+nav{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:12px;background:#f5f2eaee;backdrop-filter:blur(8px)}
+button{font:inherit;font-size:.95rem;font-weight:600;padding:8px 15px;border:0;border-radius:99px;background:#fff;color:var(--v);box-shadow:var(--s);cursor:pointer;transition:.25s}button:hover{transform:translateY(-1px)}button.on{background:var(--a);color:#fff}
+main{max-width:760px;margin:auto;padding:8px 14px calc(32px + env(safe-area-inset-bottom))}
+input,textarea,select{width:100%;font:inherit;padding:14px 16px;border:1px solid #123f3033;border-radius:16px;background:#fff;color:inherit;margin-bottom:10px;box-shadow:var(--s)}:focus-visible{outline:3px solid #d0822f80;outline-offset:2px}
+.c,table{background:#fff;border-radius:18px;box-shadow:var(--s)}.c{padding:14px 18px;margin:10px 0;animation:in .35s ease}.n{font-size:1.3rem;color:var(--v)}small{display:block;opacity:.7}.p{color:#9a5316}
+table{width:100%;border-collapse:collapse}td{padding:9px 12px;border-bottom:1px solid #123f3014;vertical-align:top}td:first-child{font-weight:600}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+@media(max-width:520px){tr,td{display:block}td{border:0;padding:2px 14px}tr{padding:10px 0;border-bottom:1px solid #123f3018}td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style>
+<header><h1>Nistanianino Dictionary</h1><p></p></header><nav></nav><main></main>
+<script src="datos/vocabulario.js"></script><script src="motor.js"></script><script src="voz.js"></script><script src="app.js"></script></html>
