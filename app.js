@@ -8,5 +8,11 @@ Conjugador:['<input placeholder="Verbo en infinitivo (comer o nosura)">',q=>{con
 Analizador:['<textarea placeholder="Oración en nistanianino para analizar y corregir"></textarea>',q=>q&&norm(latin(q)).split(' ').map(w=>card(`<b>${h(w)}</b> ${analizar(w).map(r=>h(`${r.g} · ${r.c} ${r.t||''}`)).join(' / ')||'desconocida'}`)).join('')+avisos(corregir(q))],
 Voz:['<textarea placeholder="Escribe en nistanianino"></textarea><button data-voz="">🔊 Leer en voz alta</button>',q=>q?card(ni(norm(latin(q)))):''],
 Gramática:['',()=>['Orden: Verbo + Sujeto + Predicado.','Preguntas: Preposición + Sujeto + Verbo + Predicado, con “?” final.','Adjetivos después del sustantivo; adverbios antes del objeto.','Negación: nono antes del verbo.','Sustantivos sin palabra propia: na antes de cada sílaba. Cuerpo: ñi. Plural: so.','Acento: vocal final, última sílaba; consonante, penúltima; doble consonante, antepenúltima.','Ρ: /ɾ, r/ · Σ: /ʃ/ inicial, /s/ resto · Z: /θ/ inicial, /z/ resto.','Subjuntivo: como el indicativo, con nuta después del verbo; haber es nistarer.','La x se escribe con la letra S s (/tʃ/). Pendiente: c, h y q no tienen letra propia.'].map(card).join('')+card('<b>Alfabeto</b><div class="n">'+Object.entries(AL).map(([k,v])=>v+' = '+k).join(' · ')+'</div>')]};
-function ver(k){[...$('nav').children].forEach(b=>b.className=b.textContent==k?'on':'');$('main').innerHTML=V[k][0]+'<div id="r"></div>';const f=()=>$('#r').innerHTML=V[k][1](($('input,textarea')||{}).value?.trim()||'')||'';$('main').oninput=f;f()}
-for(const k in V){const b=document.createElement('button');b.textContent=k;b.onclick=()=>ver(k);$('nav').append(b)}ver('Diccionario');
+function ver(k){[...$('nav').children].forEach(b=>b.className=b.dataset.k==k?'on':'');$('main').innerHTML=V[k][0]+'<div id="r"></div>';const f=()=>$('#r').innerHTML=V[k][1](($('input,textarea')||{}).value?.trim()||'')||'';$('main').oninput=f;f()}
+for(const k in V){const b=document.createElement('button');b.textContent=b.dataset.k=k;b.onclick=()=>ver(k);$('nav').append(b)}ver('Diccionario');
+
+const si=$('#idioma'),sv=$('#voz');si.value=IDIOMA;
+si.onchange=()=>{IDIOMA=+si.value;guarda('idioma',IDIOMA);const k=$('nav .on').dataset.k;[...$('nav').children].forEach(b=>b.textContent=b.dataset.k);ver(k)};
+const lista=()=>{if(!window.speechSynthesis)return;sv.innerHTML=voces().map(v=>`<option value="${h(v.name)}">🔊 ${h(v.name)} (${v.lang})</option>`).join('');const g=guarda('voz');if(voces().some(v=>v.name==g))sv.value=g;sv.hidden=!sv.options.length};
+sv.onchange=()=>guarda('voz',sv.value);lista();window.speechSynthesis?.addEventListener('voiceschanged',lista);
+new MutationObserver(traducir).observe(document.body,{childList:true,subtree:true});traducir();
