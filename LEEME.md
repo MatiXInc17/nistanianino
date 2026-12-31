@@ -16,4 +16,4 @@
 Cada cambio que guardes en GitHub se publica solo.
 
 ## Voz
-Usa la voz en español del navegador, por lo que la pronunciación es aproximada. Las reglas están en `voz.js`.
+Usa la voz en español del navegador, por lo que la pronunciación es aproximada. Las reglas están en `voz.js`
